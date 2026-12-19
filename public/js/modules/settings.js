@@ -59,7 +59,7 @@ export default {
     const sc = S.syncConfig();
     const tok = h("input", { class: "in", type: "password", placeholder: L("Synchronizační klíč", "Sync key"), value: sc.token || "", autocomplete: "off" });
     const status = h("p", { class: "mono muted" }, sc.token ? (S.meta().lastSync ? L("Poslední synchronizace ", "Last synced ") + new Date(S.meta().lastSync).toLocaleString() : L("Zatím nesynchronizováno", "Not synced yet")) : L("Synchronizace je vypnutá, data jsou jen v tomto prohlížeči.", "Sync is off, data lives only in this browser."));
-    view.append(card(L("Synchronizace telefon ↔ počítač", "Phone ↔ computer sync"), L("Funguje po nasazení na Cloudflare Pages se složkou functions a úložištěm KV. Do obou zařízení zadej stejný klíč.", "Works once deployed on Cloudflare Pages with the functions folder and a KV store. Enter the same key on both devices."),
+    view.append(card(L("Synchronizace telefon ↔ počítač", "Phone ↔ computer sync"), L("Funguje po nasazení na Cloudflare s úložištěm KV. Do obou zařízení zadej stejný klíč.", "Works once deployed on Cloudflare with a KV store. Enter the same key on both devices."),
       h("div", { class: "row-gap" }, h("div", { style: { flex: "1 1 260px", maxWidth: "360px" } }, tok),
         h("button", { class: "btn", type: "button", onclick: async (e) => {
           S.setSyncConfig({ token: tok.value.trim() });

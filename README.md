@@ -5,22 +5,22 @@ Personal business console for frantiseklachman.com™: tasks, projects, calendar
 No build step. Plain HTML, CSS and JavaScript modules.
 
 ## Run locally
-    python3 -m http.server 8123
+    cd public && python3 -m http.server 8123
     open http://localhost:8123
+(The /api routes only work when deployed on Cloudflare.)
 
-## Deploy (GitHub -> Cloudflare Pages)
-1. Push this folder to a GitHub repository.
-2. Cloudflare dashboard > Workers & Pages > Create > Pages > Connect to Git > pick the repo.
-   Framework preset: None. Build command: empty. Build output directory: `/`.
-3. Custom domain: Pages project > Custom domains > `businessapp.frantiseklachman.com` (Cloudflare adds the DNS record when the domain is on Cloudflare).
+## Deploy (GitHub -> Cloudflare Workers with static assets)
+1. Cloudflare dashboard > Workers & Pages > Create > Import a repository > pick this repo.
+2. Build command: empty. Deploy command: `npx wrangler deploy`. The project name must match `name` in `wrangler.jsonc` (`business-app`).
+3. Custom domain: Worker > Settings > Domains & Routes > Add > Custom domain > `businessapp.frantiseklachman.com`.
 4. Optional, phone <-> computer sync:
-   - Workers & Pages > KV > Create namespace `business-app-data`.
-   - Pages project > Settings > Bindings > add KV namespace, variable name `DATA`.
-   - Settings > Variables and secrets > add secret `SYNC_TOKEN` (a long random string).
-   - Redeploy, then in the app: Settings > Sync, enter the same key on each device.
+   - Storage & databases > KV > Create a namespace `business-app-data`, copy its ID.
+   - Add to `wrangler.jsonc`: `"kv_namespaces": [{ "binding": "DATA", "id": "<the id>" }]`, commit, push.
+   - Worker > Settings > Variables and Secrets > add secret `SYNC_TOKEN` (a long random string).
+   - In the app: Settings > Sync, enter the same key on each device.
 5. Recommended: Cloudflare Zero Trust > Access > protect `businessapp.frantiseklachman.com` so only your email can open it.
 
-Sync and the ARES fallback live in `functions/` and only work on Cloudflare Pages, not on GitHub Pages.
+Layout: `public/` is the app (static files), `src/worker.js` handles `/api/sync` and `/api/ares`.
 
 ## Data
 Everything is stored in the browser (IndexedDB). Use Settings > Download backup regularly.
