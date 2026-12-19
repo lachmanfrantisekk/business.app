@@ -55,6 +55,19 @@ export default {
         h("div", { class: "seg" }, [["cs", "Čeština"], ["en", "English"]].map(([v, lab]) => h("button", { type: "button", "aria-pressed": String(ui.lang === v), onclick: () => { setUi({ lang: v }); location.reload(); } }, lab))),
         h("div", { class: "seg" }, [["gmail", "Gmail"], ["mailto", L("Poštovní aplikace", "Mail app")]].map(([v, lab]) => h("button", { type: "button", "aria-pressed": String(ui.mail === v), onclick: () => { setUi({ mail: v }); refresh(); } }, lab))))));
 
+    // install
+    const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    if (!standalone) {
+      const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      view.append(card(L("Instalace do zařízení", "Install on your device"), L("Aplikace se otevře jako samostatné okno s vlastní ikonou a funguje i offline.", "The app opens in its own window with its own icon and also works offline."),
+        window.__install ? h("button", { class: "btn primary", type: "button", onclick: async () => { window.__install.prompt(); await window.__install.userChoice; window.__install = null; refresh(); } }, icon("download"), L("Nainstalovat aplikaci", "Install the app")) : null,
+        h("ul", { class: "sec", style: { margin: "12px 0 0", paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "6px" } },
+          h("li", null, h("b", { style: { fontWeight: 500 } }, "iPhone / iPad (Safari): "), L("Sdílet → Přidat na plochu → Přidat.", "Share → Add to Home Screen → Add.")),
+          h("li", null, h("b", { style: { fontWeight: 500 } }, "Android (Chrome): "), L("Menu ⋮ → Nainstalovat aplikaci.", "Menu ⋮ → Install app.")),
+          h("li", null, h("b", { style: { fontWeight: 500 } }, L("Počítač (Chrome, Edge): ", "Computer (Chrome, Edge): ")), L("ikona instalace v adresním řádku, nebo menu → Nainstalovat.", "install icon in the address bar, or menu → Install.")),
+          ios ? h("li", { class: "muted" }, L("Na iPhonu to musí být Safari, ne Chrome.", "On iPhone it has to be Safari, not Chrome.")) : null)));
+    }
+
     // sync
     const sc = S.syncConfig();
     const tok = h("input", { class: "in", type: "password", placeholder: L("Synchronizační klíč", "Sync key"), value: sc.token || "", autocomplete: "off" });

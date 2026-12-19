@@ -101,6 +101,7 @@ a{color:inherit}
 .seg button:hover{color:var(--text)}
 .main{min-width:0}
 .topbar{display:none}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 .page{max-width:1280px;margin:0 auto;padding:32px 32px 96px}
 .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
 .page-head h1{font-size:30px;line-height:36px;font-weight:500;letter-spacing:-.01em}
@@ -295,10 +296,11 @@ dialog[open]{animation:rise .28s var(--ease)}
   .side{position:fixed;z-index:30;left:0;top:0;width:280px;transform:translateX(-102%);transition:transform .3s var(--ease);box-shadow:var(--shadow)}
   .side.open{transform:none}
   .scrim.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20}
-  .topbar{display:flex;align-items:center;gap:8px;height:56px;padding:0 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:10}
+  .topbar{display:flex;align-items:center;gap:8px;height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:10}
   .topbar .brand{flex:1}
   .menu-btn{display:inline-flex}
-  .page{padding:20px 16px 88px}
+  .page{padding:20px 16px calc(88px + env(safe-area-inset-bottom))}
+  .side{padding-top:calc(16px + env(safe-area-inset-top))}
   .page-head h1{font-size:26px;line-height:32px}
   .hide-sm{display:none!important}
   .notes{grid-template-columns:minmax(0,1fr)}

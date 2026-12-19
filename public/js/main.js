@@ -131,7 +131,11 @@ function softRender(force) {
   });
 }
 
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); window.__install = e; window.dispatchEvent(new Event("ba:refresh")); });
+window.addEventListener("appinstalled", () => { window.__install = null; });
+
 async function boot() {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   applyTheme();
   await S.load();
   seedTemplates();
