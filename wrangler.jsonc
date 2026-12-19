@@ -3,6 +3,7 @@
   "name": "business-app",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
+  "kv_namespaces": [{ "binding": "DATA", "id": "8d5eb53a248e4f8ba4cb18f5005e7e71" }],
   "assets": {
     "directory": "./public",
     "run_worker_first": ["/api/*"]
